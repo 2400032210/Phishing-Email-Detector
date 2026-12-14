@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Cybersecurity Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="brand">
+        <div class="logo">P</div>
+        <div>
+            <h2>PhishGuard</h2>
+            <span>AI SECURITY PLATFORM</span>
+        </div>
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <nav>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#scanner">⌕ Email Scanner</a>
+        <a href="#history">◷ Scan History</a>
+        <a href="#analytics">▥ Analytics</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="security-status">
+            <span class="online-dot"></span>
+            SYSTEM OPERATIONAL
+        </div>
+        <p>PhishGuard AI v1.0</p>
+    </div>
+
+</div>
+
+
+<main>
+
+    <header>
+        <div>
+            <h1>Security Dashboard</h1>
+            <p>AI-powered email threat detection and intelligence.</p>
+        </div>
+
+        <div class="header-right">
+            <span class="live-badge">● LIVE PROTECTION</span>
+            <div class="avatar">L</div>
+        </div>
+    </header>
+
+
+    <section id="dashboard">
+
+        <div class="welcome">
+            <div>
+                <span class="eyebrow">CYBERSECURITY INTELLIGENCE CENTER</span>
+                <h2>Stay Ahead of <span>Cyber Threats.</span></h2>
+                <p>Analyze suspicious emails and identify potential phishing attacks.</p>
+            </div>
+
+            <div class="shield">🛡️</div>
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Scans</span>
+                <h2 id="totalScans">0</h2>
+                <small>Emails analyzed</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Phishing Detected</span>
+                <h2 id="phishingCount">0</h2>
+                <small>Threats identified</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Safe Emails</span>
+                <h2 id="safeCount">0</h2>
+                <small>No major indicators</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Suspicious Emails</span>
+                <h2 id="suspiciousCount">0</h2>
+                <small>Require attention</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="scanner" class="panel scanner-panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">THREAT ANALYSIS</span>
+                <h2>Email Threat Scanner</h2>
+                <p>Paste suspicious email content below for security analysis.</p>
+            </div>
+
+            <span class="scan-icon">⌕</span>
+        </div>
+
+
+        <textarea
+            id="emailInput"
+            placeholder="Paste your suspicious email content here..."
+        ></textarea>
+
+
+        <div class="upload-area">
+
+            <label for="emailFile">📎 Upload Email File (.eml)</label>
+
+            <input
+                type="file"
+                id="emailFile"
+                accept=".eml"
+            >
+
+            <button onclick="scanFile()">
+                Upload & Analyze
+            </button>
+
+        </div>
+
+
+        <div class="scan-controls">
+
+            <span>Maximum 50,000 characters</span>
+
+            <button id="scanButton" onclick="scanEmail()">
+                ⚡ Analyze Email
+            </button>
+
+        </div>
+
+
+        <div id="loading" class="loading hidden">
+            Analyzing email threats...
+        </div>
+
+    </section>
+
+
+    <section id="results" class="panel hidden">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ANALYSIS REPORT</span>
+                <h2>Threat Detection Results</h2>
+            </div>
+        </div>
+
+
+        <div class="result-grid">
+
+            <div class="risk-card">
+
+                <span>PHISHING RISK SCORE</span>
+
+                <div class="risk-circle">
+                    <strong id="riskScore">0</strong>
+                    <small>/100</small>
+                </div>
+
+                <h3 id="riskStatus">SAFE</h3>
+
+                <p id="riskDescription"></p>
+
+            </div>
+
+
+            <div class="details-card">
+
+                <h3>Threat Intelligence</h3>
+
+                <div id="threatReasons"></div>
+
+                <h3 class="url-heading">Detected URLs</h3>
+
+                <div id="detectedUrls"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="recommendation">
+
+            <strong>🛡️ Security Recommendation</strong>
+
+            <p id="recommendation"></p>
+
+            <button
+                class="download-button"
+                onclick="downloadReport()"
+            >
+                📄 Download Security Report
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section id="analytics" class="panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SECURITY INSIGHTS</span>
+                <h2>Threat Analytics</h2>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="threatChart"></canvas>
+        </div>
+
+    </section>
+
+
+    <section id="history" class="panel">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">ACTIVITY MONITOR</span>
+                <h2>Recent Scan History</h2>
+            </div>
+
+            <button
+                class="refresh-button"
+                onclick="loadDashboard()"
+            >
+                ↻ Refresh
+            </button>
+
+        </div>
+
+
+        <div class="history-controls">
+
+            <input
+                type="text"
+                id="searchHistory"
+                placeholder="Search email content..."
+                oninput="filterHistory()"
+            >
+
+            <select
+                id="statusFilter"
+                onchange="filterHistory()"
+            >
+                <option value="ALL">All Status</option>
+                <option value="PHISHING">Phishing</option>
+                <option value="SUSPICIOUS">Suspicious</option>
+                <option value="SAFE">Safe</option>
+            </select>
+
+            <button onclick="exportCSV()">
+                ↓ Export CSV
+            </button>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email Content</th>
+                        <th>Risk Score</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+
+                    <tr>
+                        <td colspan="5">Loading scan history...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 PhishGuard AI | Intelligent Cybersecurity Platform</p>
+        <span>SECURED • MONITORED • PROTECTED</span>
+    </footer>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
