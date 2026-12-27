@@ -1,6 +1,7 @@
 
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, jsonify, request, send_file, send_from_directory
 from flask_cors import CORS
+import os
 
 from io import BytesIO
 from email import policy
@@ -24,6 +25,7 @@ from database import initialize_database, get_history, save_scan
 from detector import analyze_email
 
 
+FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
 app = Flask(__name__)
 CORS(app)
 
@@ -34,10 +36,12 @@ initialize_database()
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Welcome to PhishGuard AI",
-        "status": "Running"
-    })
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.route("/<path:filename>")
+def frontend_file(filename):
+    return send_from_directory(FRONTEND_DIR, filename)
 
 
 @app.route("/api/health")
